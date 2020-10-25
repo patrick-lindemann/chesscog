@@ -7,7 +7,7 @@ DATASET:
     RESIZE: [100, 100]
 
 TRAINING:
-  MODEL: CNN100_3Conv_3Pool_2FC
+  MODEL: CNN100_3Conv_3Pool_3FC
   PHASES:
     - PARAMS: all
       EPOCHS: 3
