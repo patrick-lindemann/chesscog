@@ -25,9 +25,6 @@ COPY ./pyproject.toml ./poetry.lock* ./
 RUN poetry install --no-root
 ENV PYTHONPATH "/chess:${PYTHONPATH}"
 
-# Tensorboard fix
-RUN poetry run python -m pip install wheel "setuptools>=41.0.0"
-
 # Setup data mount
 RUN mkdir -p /data
 ENV DATA_DIR /data
@@ -57,8 +54,11 @@ VOLUME /chess/models
 COPY chesscog ./chesscog
 
 # Scratch volume
-VOLUME [ "/chess/scratch" ]
+VOLUME /chess/scratch
 
-# Entrypoint
+# Weird fix for poetry in the GPU container (not required for CPU)
+RUN python3 -m pip install idna
+
+# Entrypoint (password is "chesscog")
 CMD poetry run tensorboard --logdir ./runs --host 0.0.0.0 --port 9999  & \
-    poetry run jupyter lab --no-browser --allow-root --ip 0.0.0.0 --port 8888 --NotebookApp.password "sha1:ee6cc5205a00:1c3b701b60c0abba31f350d40912b3769acccc85"
+    poetry run jupyter lab --no-browser --allow-root --ip 0.0.0.0 --port 8888 --NotebookApp.password "sha1:22fda334b4b5:770a9d781f1e689afdcd2c55e7abae94ba74d925"
